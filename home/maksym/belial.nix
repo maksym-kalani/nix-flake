@@ -1,5 +1,6 @@
 {
   inputs,
+  pkgs,
   ...
 }:
 {
@@ -13,18 +14,19 @@
     ../features/ssh
     ../features/zsh
     ../features/desktop
-
-    # desktop app connects to the remote Hermes backend
-    inputs.hermes-agent.homeManagerModules.default
   ];
 
   features.piCodingAgent.enable = true;
 
-  programs.hermes-agent = {
-    # `hermes` CLI on PATH + HERMES_HOME for the session
-    enable = true;
-    desktop.enable = true;
-  };
+  home.packages = [
+    (inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop.override {
+      extraEnv = {
+        # Don't bundle or auto-discover a local Hermes runtime.
+        HERMES_DESKTOP_HERMES = "";
+        HERMES_DESKTOP_IGNORE_EXISTING = "1";
+      };
+    })
+  ];
 
   programs.zsh.shellAliases.aigis = "kitten ssh aigis";
   home.pointerCursor.enable = true;
