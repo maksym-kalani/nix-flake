@@ -10,6 +10,7 @@
     ../features/cli
     ../features/nix-tools
     ../features/claude-code
+    ../features/hermes-desktop
     ../features/pi-coding-agent
     ../features/ssh
     ../features/zsh

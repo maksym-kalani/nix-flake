@@ -45,7 +45,7 @@ This host has its own configuration and SOPS file (`secrets/ci-runner.yaml`) rat
 Reusable modules under `home/features/` are off by default. In `home/maksym/<host>.nix`, set `features.<name>.enable = true` to opt in.
 
 - **Both hosts:** `cli` (shell tools and Git) and `nixTools` (Nix development tools).
-- **Belial only:** `claudeCode`, `piCodingAgent`, `ssh` (client config), `zsh` (shell and prompt), and `desktop` (Hyprland and desktop apps). The desktop module is imported only on Belial because it needs Stylix and Vicinae.
+- **Belial only:** `claudeCode`, `hermesDesktop` (remote client), `piCodingAgent`, `ssh` (client config), `zsh` (shell and prompt), and `desktop` (Hyprland and desktop apps). The desktop module is imported only on Belial because it needs Stylix and Vicinae.
 
 ## CI and Tests
 
