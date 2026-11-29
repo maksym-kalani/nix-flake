@@ -25,7 +25,7 @@ docs/             # Documentation
 
 ## Hosts
 
-Aigis and belial use `nixos-unstable`; zorro and ci-runner share the pinned `nixos-26.11` stable input, with zorro's Home Manager built against the same package set. The existing `nixos-26.05` stable overlay on aigis and belial is unchanged. Each host's `system.stateVersion` is a compatibility setting, not its current NixOS release.
+Aigis and belial use `nixos-unstable`; zorro and ci-runner use the existing `nixpkgs-stable` input, also exposed as the stable package overlay on aigis and belial. Each host's `system.stateVersion` is a compatibility setting, not its current NixOS release.
 
 ### aigis - Home Server
 
@@ -43,9 +43,7 @@ This host has its own configuration and SOPS file (`secrets/ci-runner.yaml`) rat
 
 ### zorro - Stable Service Guest
 
-New unprivileged Proxmox LXC with native Synapse, PostgreSQL 17 and Kavita, plus a digest-pinned OtterWiki Podman container. It reuses Aigis's Maksym user and CLI environment. Applications stay gated until existing state is restored. Comin tracks `develop` on zorro and ci-runner.
-
-See [state migration and tunnel cutover](docs/zorro-migration.md) for bootstrap, identity/session preservation, rehearsal, final write freeze and rollback.
+New unprivileged Proxmox LXC with native Synapse, PostgreSQL 17 and Kavita, plus a digest-pinned OtterWiki Podman container. It reuses Aigis's Maksym user and CLI environment. Applications stay gated until existing state is restored. Aigis, zorro and ci-runner share the common Comin module with ntfy notifications.
 
 ## Home Manager Features
 
