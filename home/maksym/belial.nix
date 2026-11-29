@@ -1,28 +1,17 @@
 {
-  inputs,
-  ...
-}:
-{
   imports = [
     ./home.nix
-    ../common
-    ../features/cli
-    ../features/nix-tools
-    ../features/claude-code
-    ../features/pi-coding-agent
-    ../features/ssh
-    ../features/zsh
     ../features/desktop
-
-    # desktop app connects to the remote Hermes backend
-    inputs.hermes-agent.homeManagerModules.default
   ];
 
-  features.piCodingAgent.enable = true;
-
-  programs.hermes-agent = {
-    # `hermes` CLI on PATH + HERMES_HOME for the session
-    enable = true;
+  features = {
+    cli.enable = true;
+    nixTools.enable = true;
+    claudeCode.enable = true;
+    hermesDesktop.enable = true;
+    piCodingAgent.enable = true;
+    ssh.enable = true;
+    zsh.enable = true;
     desktop.enable = true;
   };
 

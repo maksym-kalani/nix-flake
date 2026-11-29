@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -28,13 +29,17 @@ let
     );
 in
 {
-  programs.claude-code = {
-    enable = true;
+  options.features.claudeCode.enable = lib.mkEnableOption "Claude Code";
 
-    skills =
-      (skillsFrom ../pi-coding-agent/skills)
-      // (skillsFrom "${nixSkills}/skills")
-      // (skillsFrom "${iHaveAdhd}/skills")
-      // (skillsFrom "${ponytail}/skills");
+  config = lib.mkIf config.features.claudeCode.enable {
+    programs.claude-code = {
+      enable = true;
+
+      skills =
+        (skillsFrom ../pi-coding-agent/skills)
+        // (skillsFrom "${nixSkills}/skills")
+        // (skillsFrom "${iHaveAdhd}/skills")
+        // (skillsFrom "${ponytail}/skills");
+    };
   };
 }

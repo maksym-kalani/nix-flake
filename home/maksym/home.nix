@@ -5,6 +5,17 @@
   ...
 }:
 {
+  imports = [
+    ../common
+    ../features/cli
+    ../features/nix-tools
+    ../features/claude-code
+    ../features/hermes-desktop
+    ../features/pi-coding-agent
+    ../features/ssh
+    ../features/zsh
+  ];
+
   home.username = lib.mkDefault "maksym";
   home.homeDirectory = lib.mkDefault "/home/${config.home.username}";
 
