@@ -42,11 +42,10 @@ This host has its own configuration and SOPS file (`secrets/ci-runner.yaml`) rat
 
 ## Home Manager Features
 
-Reusable feature modules under `home/features/` composed per host:
+Reusable modules under `home/features/` are off by default. In `home/maksym/<host>.nix`, set `features.<name>.enable = true` to opt in.
 
-- **CLI** (both hosts) — Common shell utilities and dev tools.
-- **Zsh** (belial) — Shell configuration with Oh-My-Zsh, prompt theming, and fuzzy search.
-- **Desktop** (belial) — Full Hyprland desktop environment with applications for development, communication, media, and productivity. Consistent theming across all components.
+- **Both hosts:** `cli` (shell tools and Git) and `nixTools` (Nix development tools).
+- **Belial only:** `claudeCode`, `piCodingAgent`, `ssh` (client config), `zsh` (shell and prompt), and `desktop` (Hyprland and desktop apps). The desktop module is imported only on Belial because it needs Stylix and Vicinae.
 
 ## CI and Tests
 

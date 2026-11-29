@@ -1,9 +1,8 @@
-{ ... }:
 {
-  imports = [
-    ./home.nix
-    ../common
-    ../features/cli
-    ../features/nix-tools
-  ];
+  imports = [ ./home.nix ];
+
+  features = {
+    cli.enable = true;
+    nixTools.enable = true;
+  };
 }

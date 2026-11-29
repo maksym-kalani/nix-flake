@@ -6,17 +6,18 @@
 {
   imports = [
     ./home.nix
-    ../common
-    ../features/cli
-    ../features/nix-tools
-    ../features/claude-code
-    ../features/pi-coding-agent
-    ../features/ssh
-    ../features/zsh
     ../features/desktop
   ];
 
-  features.piCodingAgent.enable = true;
+  features = {
+    cli.enable = true;
+    nixTools.enable = true;
+    claudeCode.enable = true;
+    piCodingAgent.enable = true;
+    ssh.enable = true;
+    zsh.enable = true;
+    desktop.enable = true;
+  };
 
   home.packages = [
     (inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop.override {
