@@ -10,6 +10,7 @@
     xwayland.enable = true;
   };
 
+  services.gnome.gnome-keyring.enable = true;
   xdg.autostart.enable = true;
   xdg.portal = {
     enable = true;
@@ -30,6 +31,7 @@
         ];
         "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
         "org.freedesktop.impl.portal.OpenURI" = [ "gtk" ];
+        "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
       };
     };
   };
