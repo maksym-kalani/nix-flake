@@ -125,7 +125,7 @@ in
         }
         {
           name = "Kavita on Morgana";
-          url = "http://192.168.2.201:5066";
+          url = "http://192.168.2.101:5066";
           interval = "1m";
           conditions = [
             "[STATUS] == 200"
@@ -143,7 +143,7 @@ in
         }
         {
           name = "Synapse on Morgana";
-          url = "http://192.168.2.201:8008";
+          url = "http://192.168.2.101:8008";
           interval = "1m";
           conditions = [
             "[STATUS] == 200"
