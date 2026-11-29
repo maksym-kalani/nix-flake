@@ -46,6 +46,8 @@ jobs:
           for o in \
             nixosConfigurations.aigis.config.system.build.toplevel \
             nixosConfigurations.belial.config.system.build.toplevel \
+            nixosConfigurations.ci-runner.config.system.build.toplevel \
+            nixosConfigurations.zorro.config.system.build.toplevel \
             'homeConfigurations."maksym@aigis".activationPackage' \
             'homeConfigurations."maksym@belial".activationPackage'; do
             echo "::group::$o"

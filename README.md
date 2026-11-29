@@ -1,6 +1,6 @@
 # NixOS Flake Configuration
 
-Reproducible NixOS configurations for a home server, a desktop workstation, and a self-hosted CI runner, managed with Nix Flakes. Home Manager configures the user environments on the server and desktop.
+Reproducible NixOS configurations for a home server, a desktop workstation, a self-hosted CI runner, and a stable service guest, managed with Nix Flakes. Home Manager configures the user environments on the server, desktop and service guest.
 
 ## Repository Structure
 
@@ -9,7 +9,8 @@ hosts/
   aigis/          # Home server
   belial/         # Gaming/productivity desktop
   ci-runner/      # Self-hosted GitHub Actions runner
-  common/         # Shared aigis/belial configuration (users, secrets, overlays)
+  zorro/          # Stable Proxmox LXC: Matrix, wiki and reading library
+  common/         # Shared users, secrets, overlays and optional infrastructure
 home/
   maksym/         # Per-host Home Manager entry points
   features/       # Reusable feature modules (cli, zsh, kitty, desktop)
@@ -24,7 +25,7 @@ docs/             # Documentation
 
 ## Hosts
 
-All hosts use `nixos-unstable`; selected packages are available through the `nixos-26.05` stable overlay on aigis and belial. Each host's `system.stateVersion` is a compatibility setting, not its current NixOS release.
+Aigis and belial use `nixos-unstable`; zorro and ci-runner use the existing `nixpkgs-stable` input, also exposed as the stable package overlay on aigis and belial. Each host's `system.stateVersion` is a compatibility setting, not its current NixOS release.
 
 ### aigis - Home Server
 
@@ -40,11 +41,15 @@ Dedicated x86_64-linux NixOS VM for this repository's self-hosted GitHub Actions
 
 This host has its own configuration and SOPS file (`secrets/ci-runner.yaml`) rather than importing `hosts/common` or Home Manager. The GitHub runner token is decrypted using its SSH host key. Weekly garbage collection removes Nix store paths older than 14 days.
 
+### zorro - Stable Service Guest
+
+New unprivileged Proxmox LXC with native Synapse, PostgreSQL 17 and Kavita, plus a digest-pinned OtterWiki Podman container. It reuses Aigis's Maksym user and CLI environment. Applications stay gated until existing state is restored. Aigis, zorro and ci-runner share the common Comin module with ntfy notifications.
+
 ## Home Manager Features
 
 Reusable modules under `home/features/` are off by default. In `home/maksym/<host>.nix`, set `features.<name>.enable = true` to opt in.
 
-- **Both hosts:** `cli` (shell tools and Git) and `nixTools` (Nix development tools).
+- **Aigis, Belial and Zorro:** `cli` (shell tools and Git) and `nixTools` (Nix development tools).
 - **Belial only:** `claudeCode`, `hermesDesktop` (remote client), `piCodingAgent`, `ssh` (client config), `zsh` (shell and prompt), and `desktop` (Hyprland and desktop apps). The desktop module is imported only on Belial because it needs Stylix and Vicinae.
 
 ## CI and Tests
@@ -52,7 +57,7 @@ Reusable modules under `home/features/` are off by default. In `home/maksym/<hos
 The [CI workflow](.github/workflows/ci.yml) runs on the self-hosted runner for same-repository pull requests targeting `develop`, or by manual dispatch. Fork pull requests are excluded from these jobs.
 
 - **lint** checks Nix formatting and encryption of the production Aigis and VM-test secrets.
-- **eval** evaluates the aigis and belial systems and standalone Home Manager configurations, runs `nix flake check --no-build`, and compares the Aigis system and VM-test derivations with the PR base.
+- **eval** evaluates all four NixOS systems and the existing standalone Home Manager configurations, runs `nix flake check --no-build`, and compares the Aigis system and VM-test derivations with the PR base.
 - **aigis-vm** builds and runs the smoke test when those Aigis derivations change. Manual dispatch always runs it.
 
 `tests/aigis` is a smoke test that boots the aigis configuration offline in a VM, with throwaway secrets and its pinned container images. It checks local Gatus endpoints and firewall access, Caddy routes, key-only SSH, and one Restic backup. Voice servers are excluded because their models download at runtime; SMART and health-monitor failures are allowed because the VM has no physical disks or ZFS pool. It checks that services start and answer, not that they work correctly.

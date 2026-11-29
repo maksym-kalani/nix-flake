@@ -15,13 +15,15 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     caddy-nix.url = "github:vincentbernat/caddy-nix";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -76,6 +78,18 @@
       };
 
       nixosConfigurations = {
+        zorro = inputs.nixpkgs-stable.lib.nixosSystem {
+          specialArgs = {
+            inherit outputs;
+            inputs = inputs // {
+              nixpkgs = inputs.nixpkgs-stable;
+            };
+          };
+          modules = [
+            ./hosts/zorro
+            sops-nix.nixosModules.sops
+          ];
+        };
         aigis = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs outputs; };
           modules = [
@@ -91,8 +105,13 @@
             sops-nix.nixosModules.sops
           ];
         };
-        ci-runner = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs outputs; };
+        ci-runner = inputs.nixpkgs-stable.lib.nixosSystem {
+          specialArgs = {
+            inherit outputs;
+            inputs = inputs // {
+              nixpkgs = inputs.nixpkgs-stable;
+            };
+          };
           modules = [
             inputs.disko.nixosModules.disko
             ./hosts/ci-runner

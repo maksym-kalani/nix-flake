@@ -1,0 +1,54 @@
+{
+  lib,
+  modulesPath,
+  pkgs,
+  ...
+}:
+{
+  imports = [
+    ../common
+    ../common/comin.nix
+    (modulesPath + "/virtualisation/proxmox-lxc.nix")
+    ./services/synapse.nix
+    ./services/kavita.nix
+    ./services/otterwiki.nix
+  ];
+
+  nixpkgs.hostPlatform = "x86_64-linux";
+  networking.hostName = "zorro";
+  proxmoxLXC.manageHostName = true;
+  time.timeZone = "Europe/Kyiv";
+  i18n.defaultLocale = "en_US.UTF-8";
+  system.stateVersion = "26.11";
+
+  users.users.maksym.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILEqvyzijm/T8BlLQS8EXtZ30aZBFeK0Of4FzPlzkFS8 maksym"
+  ];
+  sops.age.keyFile = lib.mkForce "/var/lib/sops-nix/key.txt";
+
+  services.openssh.settings = {
+    PasswordAuthentication = false;
+    KbdInteractiveAuthentication = false;
+    PermitRootLogin = "no";
+    AllowUsers = [ "maksym" ];
+    X11Forwarding = false;
+  };
+
+  environment.systemPackages = with pkgs; [
+    curl
+    git
+    jq
+    rsync
+    sqlite
+    postgresql_17
+  ];
+  environment.interactiveShellInit = ''
+    alias rebuild='sudo nixos-rebuild switch --flake .#zorro'
+  '';
+
+  # Never bootstrap fresh identities before the state restore is complete.
+  systemd.services = lib.genAttrs [ "matrix-synapse" "kavita" "podman-otterwiki" ] (_: {
+    unitConfig.ConditionPathExists = "/var/lib/zorro/restore-complete";
+  });
+  systemd.tmpfiles.rules = [ "d /var/lib/zorro 0700 root root - -" ];
+}
