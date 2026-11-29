@@ -15,6 +15,11 @@
     desktop.enable = true;
   };
 
+  programs.ssh.settings.zorro = {
+    HostName = "192.168.2.101";
+    User = "maksym";
+  };
+
   programs.zsh.shellAliases.aigis = "kitten ssh aigis";
   home.pointerCursor.enable = true;
 }
