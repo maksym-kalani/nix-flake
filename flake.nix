@@ -109,8 +109,13 @@
             sops-nix.nixosModules.sops
           ];
         };
-        ci-runner = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs outputs; };
+        ci-runner = inputs.nixpkgs-zorro.lib.nixosSystem {
+          specialArgs = {
+            inherit outputs;
+            inputs = inputs // {
+              nixpkgs = inputs.nixpkgs-zorro;
+            };
+          };
           modules = [
             inputs.disko.nixosModules.disko
             ./hosts/ci-runner

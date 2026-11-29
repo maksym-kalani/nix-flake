@@ -1,9 +1,9 @@
 # Alpine CT100 → zorro: state-preserving migration
 
 `zorro` is a **new**, unprivileged Proxmox LXC, not an in-place conversion of CT100.
-It uses a dedicated pinned **NixOS 26.11 stable** input and a compatible Home
-Manager revision built against that same package set. The existing unstable hosts
-and the separate 26.05 stable overlay stay on their current channels.
+It shares a pinned **NixOS 26.11 stable** input with ci-runner and uses a compatible
+Home Manager revision built against that same package set. Aigis, belial and the
+separate 26.05 stable overlay stay on their current channels.
 
 ## What moves
 

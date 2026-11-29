@@ -25,7 +25,7 @@ docs/             # Documentation
 
 ## Hosts
 
-Aigis, belial and ci-runner use `nixos-unstable`; zorro uses its own pinned `nixos-26.11` stable input with Home Manager built against the same package set. The existing `nixos-26.05` stable overlay on aigis and belial is unchanged. Each host's `system.stateVersion` is a compatibility setting, not its current NixOS release.
+Aigis and belial use `nixos-unstable`; zorro and ci-runner share the pinned `nixos-26.11` stable input, with zorro's Home Manager built against the same package set. The existing `nixos-26.05` stable overlay on aigis and belial is unchanged. Each host's `system.stateVersion` is a compatibility setting, not its current NixOS release.
 
 ### aigis - Home Server
 
