@@ -1,0 +1,3 @@
+{
+  imports = [ ./aigis.nix ];
+}

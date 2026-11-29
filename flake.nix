@@ -15,6 +15,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager-zorro = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-zorro";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +26,7 @@
     caddy-nix.url = "github:vincentbernat/caddy-nix";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-zorro.url = "github:nixos/nixpkgs/nixos-26.11";
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -76,6 +81,19 @@
       };
 
       nixosConfigurations = {
+        zorro = inputs.nixpkgs-zorro.lib.nixosSystem {
+          specialArgs = {
+            inherit outputs;
+            inputs = inputs // {
+              nixpkgs = inputs.nixpkgs-zorro;
+              home-manager = inputs.home-manager-zorro;
+            };
+          };
+          modules = [
+            ./hosts/zorro
+            sops-nix.nixosModules.sops
+          ];
+        };
         aigis = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs outputs; };
           modules = [
