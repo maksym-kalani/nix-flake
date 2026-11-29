@@ -13,6 +13,7 @@
     ./gaming.nix
     ./smb.nix
     ./packages.nix
+    ./flatpaks.nix
     ./obs.nix
     ./webcam.nix
     ./nix-cache.nix
