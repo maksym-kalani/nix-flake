@@ -23,6 +23,7 @@
           "npm:@narumitw/pi-plan-mode"
           "npm:@lenard9191/pi-project-profile"
           "npm:pi-subagents"
+          "npm:pi-btw"
           "npm:@dietrichgebert/ponytail"
           "git:github.com/aliceisjustplaying/pi-you-should-know"
           "git:github.com/ayghri/i-have-adhd"
