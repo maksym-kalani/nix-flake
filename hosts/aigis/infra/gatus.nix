@@ -159,24 +159,6 @@ in
             }
           ];
         }
-        {
-          name = "DNS 2 on Morgana";
-          url = "http://192.168.2.207:5380";
-          interval = "1m";
-          conditions = [
-            "[STATUS] == 200"
-          ];
-          alerts = [
-            {
-              type = "ntfy";
-              enabled = true;
-              send-on-resolved = true;
-              description = "DNS 2 on Morgana health check";
-              failure-threshold = 3;
-              success-threshold = 1;
-            }
-          ];
-        }
       ];
     };
   };
