@@ -31,6 +31,10 @@ let
   };
 in
 {
+  systemd.tmpfiles.rules = [
+    "z ${wireguardConfig.serverPrivateKeyFile} 0600 root root - -"
+  ];
+
   networking.wireguard.interfaces.wg0 = {
     ips = [ wireguardConfig.serverAddress ];
     listenPort = wireguardConfig.listenPort;
@@ -80,10 +84,5 @@ in
     };
 
     trustedInterfaces = [ "wg0" ];
-
-    extraCommands = ''
-      iptables -I FORWARD 1 -i wg0 -o ${networkConfig.externalInterface} -j ACCEPT
-      iptables -I FORWARD 2 -i ${networkConfig.externalInterface} -o wg0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
-    '';
   };
 }
