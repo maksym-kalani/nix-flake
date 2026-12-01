@@ -844,7 +844,8 @@ in
       hl.on("hyprland.start", function()
         hl.exec_cmd("${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1")
         hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
-        hl.exec_cmd("swaync")
+        -- An empty GTK blur region overrides Hyprland's layer blur rules.
+        hl.exec_cmd("env GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 swaync")
         hl.exec_cmd("swaybg -i ${config.stylix.image} -m fill")
         hl.exec_cmd("waybar")
         hl.exec_cmd("wl-paste --watch cliphist store")
