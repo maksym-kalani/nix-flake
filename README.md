@@ -37,7 +37,7 @@ Gaming and productivity desktop with an AMD GPU, Hyprland compositor, Steam, and
 
 ### ci-runner - GitHub Actions Runner
 
-Dedicated x86_64-linux NixOS VM with separate ephemeral GitHub Actions runners for this repository and Unrolld. Disko defines its GPT/ext4 disk layout, with GRUB configured for BIOS and UEFI boot. Each runner gets a fresh workspace per job while retaining the Nix store as a build cache. KVM support enables the nested Aigis VM test. The Unrolld runner provides .NET SDK 10 and access to the local Docker daemon for formatting, builds, tests and image builds.
+Dedicated x86_64-linux NixOS VM with separate ephemeral GitHub Actions runners for this repository and Unrolld. Disko defines its GPT/ext4 disk layout, with GRUB configured for BIOS and UEFI boot. Each runner gets a fresh workspace per job while retaining the Nix store as a build cache. KVM support enables the nested Aigis VM test. The Unrolld runner provides devenv to load the repository's development environment for formatting, builds and tests, plus access to the local Docker daemon for image builds.
 
 This host has its own configuration and SOPS file (`secrets/ci-runner.yaml`) rather than importing `hosts/common` or Home Manager. Both runners use `github_runner_token`, decrypted using the host's SSH key; the PAT must permit runner registration for both repositories. Only the Unrolld service receives Docker socket access. Weekly garbage collection removes Nix store paths older than 14 days.
 

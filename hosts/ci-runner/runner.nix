@@ -24,7 +24,7 @@
     ephemeral = true;
     replace = true;
     extraPackages = with pkgs; [
-      dotnet-sdk_10
+      devenv
       docker-client
     ];
     serviceOverrides = {
