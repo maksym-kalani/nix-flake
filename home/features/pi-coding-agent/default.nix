@@ -24,6 +24,7 @@
           "npm:@lenard9191/pi-project-profile"
           "npm:pi-subagents"
           "npm:pi-btw"
+          "npm:@juicesharp/rpiv-ask-user-question"
           "npm:@dietrichgebert/ponytail"
           "git:github.com/aliceisjustplaying/pi-you-should-know"
           "git:github.com/ayghri/i-have-adhd"
