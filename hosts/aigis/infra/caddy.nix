@@ -202,7 +202,7 @@ in
       plugins = [
         "github.com/caddy-dns/namecheap@v0.0.0-20251203154933-c7fcf32a68fb"
       ];
-      hash = "sha256-EDbnQ9yFw4vQJrEWtpMzimgGWkaczesGeHA0hRSAioY=";
+      hash = "sha256-xBKshbCfxocVttYJnZeMnRfklSJBnxNv5cMHpDtpTZA=";
     };
     configFile = caddyfile;
     group = "tankusers";

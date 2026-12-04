@@ -70,14 +70,13 @@ Uses sops-nix with age encryption. Global sops settings live in `hosts/common/se
 - `nixpkgs` (unstable) and `nixpkgs-stable` (25.11)
 - `home-manager` for user environment management
 - `sops-nix` for secrets encryption
-- `caddy-nix` for Caddy with custom plugins
 - `zen-browser` for Zen browser flake
 - `stylix` for system-wide theming (belial)
 - `vicinae` for vicinae integration
 
 ### Overlays
 
-Access stable packages via `pkgs.stable.<package>`. Custom Caddy build with namecheap DNS plugin is defined in overlays.
+Access stable packages via `pkgs.stable.<package>`. Aigis adds the Namecheap DNS plugin with `pkgs.caddy.withPlugins` in `hosts/aigis/infra/caddy.nix`.
 
 ## Workflow Rules
 
