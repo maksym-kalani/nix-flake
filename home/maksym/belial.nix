@@ -8,7 +8,6 @@
     cli.enable = true;
     nixTools.enable = true;
     claudeCode.enable = true;
-    hermesDesktop.enable = true;
     piCodingAgent.enable = true;
     ssh.enable = true;
     zsh.enable = true;

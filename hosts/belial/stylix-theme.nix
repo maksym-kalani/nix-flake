@@ -1,6 +1,8 @@
 # Shared by the NixOS Stylix module and standalone Home Manager.
 { pkgs, ... }:
 {
+  imports = [ ./stylix-release-backport.nix ];
+
   stylix = {
     enable = true;
     image = ../../home/features/desktop/assets/wallpaper.png;
