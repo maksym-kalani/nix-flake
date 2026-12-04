@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -10,7 +9,7 @@
 
   config = lib.mkIf config.features.hermesDesktop.enable {
     home.packages = [
-      (inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop.override {
+      (pkgs.hermes-desktop.override {
         extraEnv = {
           # Don't bundle or auto-discover a local Hermes runtime.
           HERMES_DESKTOP_HERMES = "";
