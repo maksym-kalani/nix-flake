@@ -68,21 +68,6 @@
         "type": "github"
       }
     },
-    "caddy-nix": {
-      "locked": {
-        "lastModified": 1759295910,
-        "narHash": "sha256-w6XBQd3UCYKzSpWq/ckTCKmdFqIIDE1JcDBJFZdZCaw=",
-        "owner": "vincentbernat",
-        "repo": "caddy-nix",
-        "rev": "516fabe2f03631e389b786062e0892343615cbb8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vincentbernat",
-        "repo": "caddy-nix",
-        "type": "github"
-      }
-    },
     "comin": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -378,7 +363,6 @@
     },
     "root": {
       "inputs": {
-        "caddy-nix": "caddy-nix",
         "comin": "comin",
         "disko": "disko",
         "home-manager": "home-manager",
