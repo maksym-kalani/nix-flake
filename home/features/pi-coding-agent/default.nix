@@ -16,8 +16,6 @@
         defaultModel = "gpt-6.1-sol";
         defaultThinkingLevel = "high";
         packages = [
-          "npm:pi-ollama-cloud"
-          "npm:pi-quota-status"
           "npm:pi-model-pick"
           "npm:pi-next-prompt"
           "npm:@narumitw/pi-plan-mode"
