@@ -17,6 +17,7 @@
         defaultThinkingLevel = "high";
         packages = [
           "npm:pi-minimal-footer"
+          "npm:pi-compact-tools"
           "npm:pi-model-pick"
           "npm:pi-next-prompt"
           "npm:@narumitw/pi-plan-mode"
