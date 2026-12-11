@@ -1,3 +1,4 @@
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./home.nix
@@ -21,4 +22,8 @@
 
   programs.zsh.shellAliases.aigis = "kitten ssh aigis";
   home.pointerCursor.enable = true;
+
+  home.packages = [
+    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
+  ];
 }
