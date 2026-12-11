@@ -28,6 +28,11 @@
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nix-flatpak.url = "git+https://github.com/gmodena/nix-flatpak?ref=refs/tags/v0.8.0";
 
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent/v1.0.2";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
