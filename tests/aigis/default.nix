@@ -90,6 +90,9 @@ pkgs.testers.runNixOSTest {
       services.wyoming.piper.servers = lib.mkForce { };
       services.wyoming.faster-whisper.servers = lib.mkForce { };
 
+      # Cold initdb shares the nested VM with every service's first-start setup.
+      systemd.services.postgresql.serviceConfig.TimeoutStartSec = 300;
+
       sops = {
         defaultSopsFile = lib.mkForce ./secrets.yaml;
         age.keyFile = lib.mkForce "/run/aigis-test-age-key"; # sops-nix refuses store paths

@@ -5,11 +5,11 @@
   fusion = "sha256-Qp9UduTMJTsF/mWmr4rtVyi/eDatoZ99jCG6h/v+QEU=";
   hass-mariadb = "sha256-mWg8E0OTIlznvnvrOiK9Gs6T7hDOhRK1zWOvKTTLZfc=";
   it-tools = "sha256-2b18cMqlNZcUAbPeXWJwivAURqdQw3Ku4zlHnmGIzh0=";
-  matrix-admin = "sha256-NH7z2S1TWyXJz0BXtHTcPBwq3UBUvlMIkAsb5ln3Udk=";
+  matrix-admin = "sha256-KdGp82JqtedA3mj+qe1Q5TozgcMdIHN9Da7YNX3b7aw=";
   mazanoke = "sha256-Cy7VRYifo74NVzvUNW81Pd15STwaDjukWnhKzgWGdok=";
-  omni-tools = "sha256-XUzNbBtF2VudxSX5RDOA/xv4vLl/oXintZFOt9QhXbU=";
-  qbittorrent = "sha256-NP+4zY1TrYk5mt0I7AFRG/hYdh4FIfI9/ZeVUWoi7wA=";
-  trek = "sha256-oHvs3UYWTaUHrNsYeWsglOlUaAYMv1o3t7f5leMoBO4=";
+  omni-tools = "sha256-uH7mhl0rquZJeei+GSmF4Uz56fiM+te2ttLfyolWm3w=";
+  qbittorrent = "sha256-0/kpmgs3MdJLt5M7SudnGvZ02P/oIMvhe70pf7uRixI=";
+  trek = "sha256-5HAbn/eWDyssJcNRkB/j1j2ONLzVBZOMCI59P+yUvNs=";
   vert = "sha256-OJqyUYgWP+N2yEXZomS6FQM0/xsHI0NmgjEPAURU9Ek=";
-  wallos = "sha256-/RdBd0BByGsFd1e1n7H06+dpOnlH6KBuqyCn7Tv3SUU=";
+  wallos = "sha256-3kDuek8jLzAw+KpXgsNDdfma1fXX2asPANETlElQd9s=";
 }

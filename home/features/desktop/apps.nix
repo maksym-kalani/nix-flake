@@ -22,7 +22,7 @@
     gnome-calendar
     gnome-calculator
     kenku-fm
-    jetbrains.rider
+    rider
     wonderdraft
     kdePackages.kate
     kdePackages.kdenlive
