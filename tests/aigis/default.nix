@@ -92,6 +92,8 @@ pkgs.testers.runNixOSTest {
 
       # Cold initdb shares the nested VM with every service's first-start setup.
       systemd.services.postgresql.serviceConfig.TimeoutStartSec = 300;
+      # Defer Glances' first start until its subtest, after the other services' cold-start work.
+      systemd.services.glances.wantedBy = lib.mkForce [ ];
 
       sops = {
         defaultSopsFile = lib.mkForce ./secrets.yaml;
@@ -197,12 +199,27 @@ pkgs.testers.runNixOSTest {
         client.succeed("curl -sf --max-time 10 --interface 192.168.1.107 http://${ip}:5757/nix-cache-info")
         client.fail("curl -sf --max-time 5 http://${ip}:5757/nix-cache-info")
 
-    with subtest("Glances exposes hardware sensor telemetry"):
+    with subtest("Glances serves its API status and sensors to the LAN"):
+        def glances_prop(name):
+            return aigis.succeed(f"systemctl show -P {name} glances.service").strip()
+
+        assert glances_prop("ExecMainStartTimestampMonotonic") == "0", "glances.service started before its subtest"
+        # Unit garbage collection can clear the start timestamp.
+        prior_start = aigis.succeed(
+            "timeout 10 journalctl -b -q --no-pager -n 1 -o json "
+            "_PID=1 UNIT=glances.service MESSAGE_ID=39f53479d3a045ac8e11786248231fbf"
+        )
+        assert not prior_start.strip(), "glances.service started before its subtest"
+        aigis.succeed("systemctl start glances.service")
         aigis.wait_for_unit("glances.service")
+        main_pid = glances_prop("MainPID")
+        assert int(main_pid) > 0, "glances.service has no main process"
         aigis.wait_for_open_port(61208)
         client.wait_until_succeeds("curl -sf --max-time 10 http://${ip}:61208/api/4/status")
         sensors = json.loads(client.succeed("curl -sf --max-time 10 http://${ip}:61208/api/4/sensors"))
         assert isinstance(sensors, list), sensors
+        # The process started above must be the one answering, not a Restart=on-failure replacement.
+        assert glances_prop("NRestarts") == "0" and glances_prop("MainPID") == main_pid, "glances.service restarted"
 
     with subtest("Every *.laufin.xyz route on aigis answers below 500"):
         broken = {}

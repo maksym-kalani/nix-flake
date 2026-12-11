@@ -23,10 +23,6 @@ in
 
   services.glances = {
     enable = true;
-    # Glances 4.5.9 stops its web server and exits 0 when Uvicorn takes over three seconds to start.
-    package = pkgs.glances.overridePythonAttrs (old: {
-      patches = (old.patches or [ ]) ++ [ ./glances-web-worker-lifetime.patch ];
-    });
     openFirewall = true;
     extraArgs = [
       "--config"
