@@ -19,6 +19,10 @@
           HostName = "192.168.2.51";
           User = "maksym";
         };
+        zorro = {
+          HostName = "192.168.2.101";
+          User = "maksym";
+        };
         "github.com".User = "git";
         hetzner = {
           HostName = "u470428.your-storagebox.de";
