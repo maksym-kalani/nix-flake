@@ -44,7 +44,7 @@
     };
     optimise.automatic = true;
     registry = (lib.mapAttrs (_: flake: { inherit flake; })) (
-      (lib.filterAttrs (name: flake: name != "hermes-agent" && lib.isType "flake" flake)) inputs
+      (lib.filterAttrs (_: lib.isType "flake")) inputs
     );
   };
 
