@@ -6,7 +6,7 @@ let
   cfg = {
     name = "matrix-admin";
 
-    image = "docker.io/awesometechnologies/synapse-admin@sha256:a1c1f4662875f51ff1ca556a9eb7c802d9bc40ef58747b9efc163b42da3ad416";
+    image = "docker.io/awesometechnologies/synapse-admin@sha256:f676447e57c9420ca7c96d6fc668042611a33da658e9e0731a3d704acaf5a970";
 
     port = {
       internal = 80;

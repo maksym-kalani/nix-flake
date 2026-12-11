@@ -18,7 +18,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.${name} = {
-    image = "docker.io/mauriceboe/trek@sha256:593377c1aa873fca6d5b513b00abde369fbcfae22ec57754bf1a287e2682d1ee";
+    image = "docker.io/mauriceboe/trek@sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d";
     user = "1000:1000";
     ports = [ "127.0.0.1:${toString port}:3000" ];
     volumes = [

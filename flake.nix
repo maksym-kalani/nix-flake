@@ -15,6 +15,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager-stable = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -82,6 +86,7 @@
             inherit outputs;
             inputs = inputs // {
               nixpkgs = inputs.nixpkgs-stable;
+              home-manager = inputs.home-manager-stable;
             };
           };
           modules = [
