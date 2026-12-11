@@ -1,0 +1,56 @@
+Supervise the Uvicorn worker thread instead of stopping it after a three-second startup deadline.
+
+--- a/glances/outputs/glances_restful_api.py
++++ b/glances/outputs/glances_restful_api.py
+@@ -68,7 +68,6 @@
+     sys.exit(2)
+ import contextlib
+ import threading
+-import time
+
+ security = HTTPBasic(auto_error=False)
+
+@@ -200,22 +199,13 @@
+         pass
+
+     @contextlib.contextmanager
+-    def run_in_thread(self, timeout=3):
++    def run_in_thread(self):
+         # daemon=True: if the main thread exits the process won't be kept alive
+         # by a uvicorn thread blocked on a persistent connection (e.g. MCP/SSE).
+         thread = threading.Thread(target=self.run, daemon=True)
+         thread.start()
+         try:
+-            chrono = Timer(timeout)
+-            while not self.started and not chrono.finished():
+-                time.sleep(0.5)
+-            # Timeout reached
+-            # Something go wrong...
+-            # The Uvicorn server should be stopped
+-            if not self.started:
+-                self.should_exit = True
+-                thread.join()
+-            yield
++            yield thread
+         finally:
+             self.should_exit = True
+             # Give uvicorn a brief window for graceful shutdown.
+@@ -705,11 +695,13 @@
+             self.uvicorn_server = GlancesUvicornServer(config=uvicorn_config)
+         except Exception as e:
+             logger.critical(f'Error: Can not ran Glances Web server ({e})')
+-            self.uvicorn_server = None
+-        else:
+-            with self.uvicorn_server.run_in_thread():
+-                while not self.uvicorn_server.should_exit:
+-                    time.sleep(1)
++            sys.exit(1)
++        # Stop requests unwind this block from the signal handler, so a worker that returns on its own has failed.
++        with self.uvicorn_server.run_in_thread() as thread:
++            while thread.is_alive():
++                thread.join(timeout=1)
++        logger.critical('Error: Glances Web server stopped unexpectedly')
++        sys.exit(1)
+
+     def end(self):
+         """End the Web server"""
