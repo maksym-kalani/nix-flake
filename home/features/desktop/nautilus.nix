@@ -7,7 +7,12 @@
     };
   };
 
-  home.packages = with pkgs; [
-    nautilus
+  home.packages = [
+    (pkgs.nautilus.overrideAttrs (old: {
+      # GTK's empty blur region overrides Hyprland's blur for unfocused windows.
+      preFixup = old.preFixup + ''
+        gappsWrapperArgs+=(--set GDK_WAYLAND_DISABLE ext_background_effect_manager_v1)
+      '';
+    }))
   ];
 }
