@@ -17,7 +17,7 @@ in
       enableFlame = false;
       ip = "127.0.0.1";
       inherit port;
-      healthPath = "/api/4/status";
+      healthPath = "/status";
     })
   ];
 
@@ -35,7 +35,6 @@ in
       "all"
       "--enable-plugin"
       "sensors,system"
-      "--disable-check-update"
       "--disable-config-exec"
     ];
   };

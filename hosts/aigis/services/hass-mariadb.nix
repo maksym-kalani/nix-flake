@@ -7,7 +7,7 @@ let
   cfg = {
     name = "hass-mariadb";
     # MariaDB LTS; the watchdog follows the official lts lookup channel.
-    image = "docker.io/library/mariadb@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba";
+    image = "docker.io/library/mariadb@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021";
     port = {
       internal = 3306;
       external = 3306;
