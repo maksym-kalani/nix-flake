@@ -7,7 +7,7 @@ let
   cfg = {
     name = "wallos";
 
-    image = "docker.io/bellamy/wallos@sha256:f8094cd32183a16d0578e1312bc7af3226e47f253430bf048ce4d43976389617";
+    image = "docker.io/bellamy/wallos@sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842";
 
     port = {
       internal = 80;

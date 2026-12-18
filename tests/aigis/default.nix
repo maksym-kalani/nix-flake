@@ -215,9 +215,14 @@ pkgs.testers.runNixOSTest {
         main_pid = glances_prop("MainPID")
         assert int(main_pid) > 0, "glances.service has no main process"
         aigis.wait_for_open_port(61208)
-        client.wait_until_succeeds("curl -sf --max-time 10 http://${ip}:61208/api/4/status")
-        sensors = json.loads(client.succeed("curl -sf --max-time 10 http://${ip}:61208/api/4/sensors"))
-        assert isinstance(sensors, list), sensors
+        status = json.loads(client.wait_until_succeeds("curl -sf --max-time 10 http://${ip}:61208/status"))
+        assert status["status"] == "ok" and status["version"] == "5", status
+
+        def glances_sensors_ready(last_try):
+            sensors = json.loads(client.succeed("curl -sf --max-time 10 http://${ip}:61208/api/5/sensors"))
+            return isinstance(sensors, dict) and isinstance(sensors.get("data"), list)
+
+        retry(glances_sensors_ready, timeout_seconds=60)
         # The process started above must be the one answering, not a Restart=on-failure replacement.
         assert glances_prop("NRestarts") == "0" and glances_prop("MainPID") == main_pid, "glances.service restarted"
 
