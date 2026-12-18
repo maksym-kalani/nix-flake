@@ -145,7 +145,6 @@
             inputs.stylix.homeModules.stylix
             inputs.vicinae.homeManagerModules.default
             ./hosts/belial/stylix-theme.nix
-            ./hosts/belial/stylix-river-backport.nix
             ./home/maksym/belial.nix
           ];
         };
