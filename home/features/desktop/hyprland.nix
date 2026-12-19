@@ -850,6 +850,16 @@ in
         hl.exec_cmd("waybar")
         hl.exec_cmd("wl-paste --watch cliphist store")
       end)
+
+      hl.on("window.active", function(w)
+        if w and w.class == "steam" and w.title:match("Big Picture") then
+          hl.dispatch(hl.dsp.window.fullscreen({
+            window = w,
+            action = "set",
+            mode = "fullscreen",
+          }))
+        end
+      end)
     '';
   };
 
