@@ -1,8 +1,17 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   c = config.lib.stylix.colors;
 in
 {
+  home.packages = [
+    (pkgs.swaynotificationcenter.overrideAttrs (old: {
+      # GTK's empty blur region overrides Hyprland's layer blur rules.
+      preFixup = (old.preFixup or "") + ''
+        gappsWrapperArgs+=(--set GDK_WAYLAND_DISABLE ext_background_effect_manager_v1)
+      '';
+    }))
+  ];
+
   xdg.configFile."swaync/config.json".text = builtins.toJSON {
     "$schema" = "/etc/xdg/swaync/configSchema.json";
     positionX = "right";
