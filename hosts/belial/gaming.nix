@@ -35,6 +35,7 @@
   environment.systemPackages = with pkgs; [
     mangohud
     heroic
+    quiver-launcher
     jemalloc
   ];
 
