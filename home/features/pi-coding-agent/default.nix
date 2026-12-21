@@ -26,6 +26,7 @@
           "npm:pi-btw"
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:@dietrichgebert/ponytail"
+          "npm:@dbaida/pi-interactive-code-review@1.0.4"
           "git:github.com/aliceisjustplaying/pi-you-should-know"
           "git:github.com/ayghri/i-have-adhd"
           "git:github.com/olafkfreund/nix-skills"
