@@ -21,7 +21,6 @@
           "npm:pi-model-pick"
           "npm:pi-next-prompt"
           "npm:@narumitw/pi-plan-mode"
-          "npm:@lenard9191/pi-project-profile"
           "npm:pi-subagents"
           "npm:pi-btw"
           "npm:@juicesharp/rpiv-ask-user-question"
