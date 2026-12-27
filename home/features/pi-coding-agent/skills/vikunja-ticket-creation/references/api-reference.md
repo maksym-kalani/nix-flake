@@ -1,6 +1,6 @@
 # Vikunja API reference
 
-Keep credentials and bearer headers out of argv, shell variables printed by tracing, and tool output. Resolve the requested task, project, view, bucket and original Hermes label before using their IDs below.
+Keep credentials and bearer headers out of argv, shell variables printed by tracing, and tool output. Resolve the requested task, project, view, bucket, and any requested labels before using their IDs below.
 
 ## Authenticated Python transport
 
@@ -15,10 +15,6 @@ from dotenv import dotenv_values
 env_file = os.environ.get("VIKUNJA_ENV_FILE")
 file_settings = dotenv_values(Path(env_file).expanduser()) if env_file else {}
 settings = {**file_settings, **os.environ}
-required = ("VIKUNJA_USERNAME", "VIKUNJA_PASSWORD")
-missing = [key for key in required if not settings.get(key)]
-if missing:
-    raise RuntimeError("Missing credential variables: " + ", ".join(missing))
 base = "https://todo.laufin.xyz/api/v1"
 session = requests.Session()
 
@@ -27,16 +23,23 @@ def api(method, path, **kwargs):
     response.raise_for_status()
     return response.json() if response.content else None
 
-login = api("POST", "/login", json={
-    "username": settings["VIKUNJA_USERNAME"],
-    "password": settings["VIKUNJA_PASSWORD"],
-})
-session.headers["Authorization"] = "Bearer " + login["token"]
+token = settings.get("VIKUNJA_API_TOKEN")
+if not token:
+    required = ("VIKUNJA_USERNAME", "VIKUNJA_PASSWORD")
+    missing = [key for key in required if not settings.get(key)]
+    if missing:
+        raise RuntimeError("Set VIKUNJA_API_TOKEN or configure: " + ", ".join(missing))
+    login = api("POST", "/login", json={
+        "username": settings["VIKUNJA_USERNAME"],
+        "password": settings["VIKUNJA_PASSWORD"],
+    })
+    token = login["token"]
+session.headers["Authorization"] = "Bearer " + token
 ```
 
 Never print settings, login responses, session headers, or token-bearing requests. Prefer exported values over dotenv values. Reuse this session for all operations and follow pagination for inventory reads.
 
-## Create and label a task
+## Create a task
 
 Task creation uses PUT; ordinary updates use POST.
 
@@ -47,13 +50,11 @@ task = api("PUT", f"/projects/{project_id}/tasks", json={
     "done": False,
 })
 task_id = task["id"]
-api("PUT", f"/tasks/{task_id}/labels", json={"label_id": hermes_label_id})
 verified = api("GET", f"/tasks/{task_id}")
 assert verified["title"] == title and verified["description"] == description
-assert any(label["id"] == hermes_label_id for label in verified.get("labels") or [])
 ```
 
-Reuse the configured original Hermes label; duplicate display names do not justify creating or arbitrarily selecting another label.
+For requested or project-required labels, resolve each existing label ID, attach it with `PUT /tasks/<task_id>/labels` using `{"label_id": <label_id>}`, and verify the labels in the task readback.
 
 ### Resume a partially completed creation
 

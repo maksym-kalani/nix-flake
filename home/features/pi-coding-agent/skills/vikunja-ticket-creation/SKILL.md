@@ -19,12 +19,12 @@ Maksym hosts a Vikunja instance at **https://todo.laufin.xyz**. The agent has it
 ## Account
 
 - URL: `https://todo.laufin.xyz`
-- Username: read `VIKUNJA_USERNAME` from the environment.
-- Password: read `VIKUNJA_PASSWORD` from the environment.
+- Prefer `VIKUNJA_API_TOKEN` as a bearer token. Scope it to the API operations the agent needs.
+- If no token is set, log in with `VIKUNJA_USERNAME` and `VIKUNJA_PASSWORD`.
 - Optionally set `VIKUNJA_ENV_FILE` to a private dotenv file. Exported values take precedence.
-- Keep that file outside the repository with mode `0600`. Never put credentials in Nix configuration or the Nix store.
+- Keep that file outside the repository with mode `0600`. Never put plaintext credentials in Nix configuration or the Nix store.
 - If credentials are missing, stop and request local configuration. Never request secret values in chat or guess credentials.
-- Never place either value in this skill, command arguments, logs, or chat output.
+- Never place credentials in this skill, command arguments, logs, or chat output.
 
 ## Key URLs
 
@@ -60,7 +60,7 @@ When this conversation already has a task for the same planned service, treat fo
 
 1. Resolve the destination project, its current Kanban view and intended bucket through the API; unspecified new work defaults to Ідеї. Search the complete paginated project inventory for plausible duplicates using the subject's names and aliases, not only the proposed exact title; inspect matches before creating another task. Save the full inventory locally and initially display only API ID, board index, title, status and short matching excerpts. Rank subject-specific matches ahead of generic terms such as OAuth or password: long implementation descriptions mention these incidentally, so a keyword hit alone does not establish a duplicate. Read full descriptions only for plausible candidates rather than flooding tool output with unrelated specifications.
 2. Separate task instructions from adjacent diagnostic context before drafting. A product link supplied to answer an earlier compatibility question remains research input; its proximity to a board request does not authorize copying it into the task. Include the explicitly requested repository/source link and task-relevant details; preserve a supplied list or specification when the user intends it for the ticket. Put included URLs in the description, never the title. Create the task with this scoped description. Immediately save the returned API task ID in a private local receipt before label/bucket operations, so a later failure can be resumed without creating a duplicate.
-3. Add the existing **Hermes** label to each newly created task; do not create another label with the same name or alter labels on unrelated existing tasks.
+3. Add only requested or project-required labels. Do not add the **Hermes** label unless the user explicitly requests it. Preserve unrelated labels.
 4. Set view-scoped bucket membership through the dedicated task-bucket endpoint.
 5. Read back the exact task's content and labels, then independently verify its membership in the intended view/bucket. Report only verified creation. Resume incomplete post-creation steps by the saved API ID; see `references/api-reference.md`.
 
@@ -89,7 +89,7 @@ Use `https://todo.laufin.xyz/api/v1/` and re-read `GET /api/v1/docs.json` when s
 - Keep authentication in-process. Load dotenv values, prefer exported overrides, and never print settings, login responses, headers, or bearer requests.
 - Put the client in a readable file and run `uv run --with requests --with python-dotenv python <script.py>` under the active command-approval policy. If `uv` is missing on NixOS, prefix the command with `nix shell nixpkgs#uv -c`. Include every third-party import explicitly, including `--with markdown` for Markdown conversion. Verify dependencies in the actual executing interpreter.
 - Create tasks with PUT, update them with POST using the complete preserved payload, and create comments with PUT. Save each returned task ID before follow-up writes.
-- Resolve existing labels from the inventory; never create duplicate Hermes labels.
+- Resolve existing labels from the inventory; do not create duplicates.
 - Set membership through `POST /projects/<project_id>/views/<view_id>/buckets/<bucket_id>/tasks` with explicit `task_id`, `bucket_id`, and `project_view_id`. The task's ordinary `bucket_id` field does not prove view membership.
 - Read back content and labels from the exact task, then independently verify membership and positions through the complete paginated view. A successful write response alone does not establish completion.
 
@@ -152,5 +152,4 @@ Use native relations when a new task clearly belongs with existing board work. R
 - **Comment creation = PUT** — `PUT /tasks/<id>/comments` with `{"comment": text}` creates a comment and returns its `id`; `POST` on that path returns 405. HTML markup (`<p>`, `<strong>`) renders. Read back the exact comment via `GET /tasks/<id>/comments/<comment_id>` before reporting.
 - **Completion uses the ordinary task update** — read the full current task, change only `done`, then send the preserved full payload to `POST /tasks/<task_id>`; do not use a guessed `/done` endpoint or rely on a partial payload preserving fields. Read back `done`, `done_at` and preserved task fields, then independently verify the intended view-scoped bucket.
 - **Partial updates wipe fields** — always include `title` and `description` in update calls or they get reset to empty.
-- **Multiple duplicate "Hermes" labels** — previous browser-based runs created duplicates (IDs 4,5,6,7). The original is ID 4. Don't create new ones; always use ID 4.
 - **Bucket not set at creation** — `bucket_id` in the initial `PUT` is ignored. Set membership through `POST /projects/<project_id>/views/<view_id>/buckets/<bucket_id>/tasks` with explicit `task_id`, `bucket_id`, and `project_view_id`, then verify by reading the view-scoped tasks.
