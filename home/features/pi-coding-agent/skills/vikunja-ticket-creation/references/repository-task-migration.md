@@ -10,7 +10,7 @@
 
 1. Allocate tasks first and immediately save each returned ID. On uncertain creation, search the complete inventory before retrying. Render complete descriptions only after all destination IDs exist, so dependencies can use direct task links.
 2. Preserve all required-work and acceptance items, decisions, exclusions and deferred requirements. Convert relative Markdown links using each source file's directory. Coverage copied from a board has the board's link base, which may differ from the task-file base. Use immutable source links as provenance; the live task itself must retain actionable content.
-3. Reuse or create the requested category labels, plus the original Hermes label on new tasks. A superseded or rejected task belongs in a cancellation state and must not imply implementation completion. If its board lacks that state, preserve other buckets and add a clear cancellation bucket when migration requires it.
+3. Reuse or create the requested category labels. A superseded or rejected task belongs in a cancellation state and must not imply implementation completion. If its board lacks that state, preserve other buckets and add a clear cancellation bucket when migration requires it.
 4. Read back every exact task, then enumerate the complete project with expanded view-scoped buckets. Verify exact ID-set equality, titles, full descriptions, status, intended labels, preserved fields and membership. Verify both ends of native relations. Compare each original checklist item to normalized rendered HTML text; matching counts alone can hide lost requirements. Reconcile every source board row through the manifest.
 
 ## Rewriting tickets after migration

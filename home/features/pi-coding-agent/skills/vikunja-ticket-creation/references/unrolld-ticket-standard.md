@@ -19,7 +19,6 @@ Use three description types:
 The type is not a title prefix. These templates require neither epics nor parent tasks.
 Use existing task relations when the requested work establishes them. Do not invent a task hierarchy.
 Resolve labels from the current inventory. Ask before creating a missing label.
-Retain the main skill's existing Hermes-label rule for new tasks.
 Preserve unrelated labels. Show proposed type-label changes in the approval preview.
 
 ## Approval before writing
