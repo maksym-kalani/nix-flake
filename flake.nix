@@ -60,9 +60,11 @@
       nixpkgs,
       sops-nix,
       ...
-    }@inputs:
+    }@flakeInputs:
     let
       inherit (self) outputs;
+      zorroInputs = { inherit (flakeInputs) unrolld; };
+      inputs = builtins.removeAttrs flakeInputs (builtins.attrNames zorroInputs);
       systems = [
         "aarch64-linux"
         "i686-linux"
@@ -90,10 +92,13 @@
         zorro = inputs.nixpkgs-stable.lib.nixosSystem {
           specialArgs = {
             inherit outputs;
-            inputs = inputs // {
-              nixpkgs = inputs.nixpkgs-stable;
-              home-manager = inputs.home-manager-stable;
-            };
+            inputs =
+              inputs
+              // zorroInputs
+              // {
+                nixpkgs = inputs.nixpkgs-stable;
+                home-manager = inputs.home-manager-stable;
+              };
           };
           modules = [
             ./hosts/zorro
