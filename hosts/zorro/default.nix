@@ -1,9 +1,21 @@
 {
+  config,
   lib,
   modulesPath,
   pkgs,
   ...
 }:
+let
+  guardedServices = [
+    "matrix-synapse"
+    "kavita"
+    "podman-otterwiki"
+    "unrolld"
+  ]
+  ++ lib.optional (
+    config.services.unrolld.enable && config.services.unrolld.jwtKeyFile == null
+  ) "unrolld-jwt-key";
+in
 {
   imports = [
     ../common
@@ -16,6 +28,7 @@
     ./services/synapse.nix
     ./services/kavita.nix
     ./services/otterwiki.nix
+    ./services/unrolld.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
@@ -51,7 +64,7 @@
   '';
 
   # Never bootstrap fresh identities before the state restore is complete.
-  systemd.services = lib.genAttrs [ "matrix-synapse" "kavita" "podman-otterwiki" ] (_: {
+  systemd.services = lib.genAttrs guardedServices (_: {
     unitConfig.ConditionPathExists = "/var/lib/zorro/restore-complete";
   });
   systemd.tmpfiles.rules = [ "d /var/lib/zorro 0700 root root - -" ];
