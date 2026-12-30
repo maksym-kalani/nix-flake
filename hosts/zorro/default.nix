@@ -10,10 +10,11 @@ let
     "matrix-synapse"
     "kavita"
     "podman-otterwiki"
+    "unrolld"
   ]
-  ++ lib.optionals config.services.unrolld.enable (
-    [ "unrolld" ] ++ lib.optional (config.services.unrolld.jwtKeyFile == null) "unrolld-jwt-key"
-  );
+  ++ lib.optional (
+    config.services.unrolld.enable && config.services.unrolld.jwtKeyFile == null
+  ) "unrolld-jwt-key";
 in
 {
   imports = [

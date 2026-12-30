@@ -25,7 +25,7 @@ jobs:
         run: nix fmt -- --ci
       - name: Secrets are sops-encrypted
         run: |
-          for f in secrets/secrets.yaml tests/aigis/secrets.yaml; do
+          for f in secrets/secrets.yaml secrets/zorro.yaml tests/aigis/secrets.yaml; do
             nix run --inputs-from . nixpkgs#yq-go -- -e \
               'del(.sops) | [.. | select(kind == "scalar")] | all_c(tag == "!!str" and test("^ENC\["))' "$f" \
               || { echo "::error file=$f::unencrypted value"; exit 1; }
