@@ -721,11 +721,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798662272,
-        "narHash": "sha256-NYhJ0DhIncWNoW++lt65dptWm+cawaJvd0O6Z/KwAUg=",
+        "lastModified": 1798679190,
+        "narHash": "sha256-PNJdPtRW4JYtn3Ztv1nOVcr5hh8PwfRlS7DzKD9AbAA=",
         "owner": "maksym-kalani",
         "repo": "unrolld",
-        "rev": "013864145cf8051542c1b2d34e2053438715034a",
+        "rev": "849392e061ce64c84e32a6156346a410ec499f7a",
         "type": "github"
       },
       "original": {
