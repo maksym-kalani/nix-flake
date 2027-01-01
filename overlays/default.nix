@@ -3,6 +3,12 @@
   additions = final: _prev: import ../pkgs { pkgs = final; };
 
   modifications = _final: prev: {
+    # Keep Flame on Node.js 24 until its dependencies support newer Node.js.
+    flame = prev.flame.override {
+      nodejs = prev.nodejs_24;
+      buildNpmPackage = prev.buildNpmPackage.override { nodejs = prev.nodejs_24; };
+    };
+
     # Keep 2.7 until nixpkgs ships Waypaper with matching Python metadata.
     waypaper = prev.waypaper.overrideAttrs (
       finalAttrs: _oldAttrs: {
