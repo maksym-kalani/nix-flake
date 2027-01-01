@@ -3,13 +3,18 @@
   additions = final: _prev: import ../pkgs { pkgs = final; };
 
   modifications = _final: prev: {
-    # Keep Python metadata aligned with the packaged Waypaper version.
-    waypaper = prev.waypaper.overrideAttrs (oldAttrs: {
-      postPatch = (oldAttrs.postPatch or "") + ''
-        substituteInPlace waypaper/__main__.py \
-          --replace-fail '__version__ = "2.7"' '__version__ = "2.8"'
-      '';
-    });
+    # Keep 2.7 until nixpkgs ships Waypaper with matching Python metadata.
+    waypaper = prev.waypaper.overrideAttrs (
+      finalAttrs: _oldAttrs: {
+        version = "2.7";
+        src = prev.fetchFromGitHub {
+          owner = "anufrievroman";
+          repo = "waypaper";
+          tag = finalAttrs.version;
+          hash = "sha256-wtYF9H56IARkrFbChtuhWtOietA88khQJSOpfDtGQro=";
+        };
+      }
+    );
 
     # nixpkgs bundles H2 1.4; drop once nixpkgs catches up.
     suwayomi-server = prev.suwayomi-server.overrideAttrs (_oldAttrs: rec {
