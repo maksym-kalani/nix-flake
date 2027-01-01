@@ -3,25 +3,42 @@
   additions = final: _prev: import ../pkgs { pkgs = final; };
 
   modifications = _final: prev: {
-    # Remove after nixpkgs#593357 reaches nixos-unstable.
-    rider = prev.rider.overrideAttrs (oldAttrs: {
-      version = "2026.3.0.2";
-      src = prev.fetchurl {
-        url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.2.tar.gz";
-        hash = "sha256-0+hDE1lw1IxYAzaQIpv1llSXq1seEbrBuecHQyMiA7c=";
-      };
-      passthru = oldAttrs.passthru // {
-        buildNumber = "263.7307.355";
-      };
-      # The upstream packaging repair removes Windows-only MSAL broker libraries.
-      preInstall = (oldAttrs.preInstall or "") + ''
-        rm -f lib/ReSharperHost/linux-*/libmsalruntime.so \
-          lib/ReSharperHost/runtimes/linux-*/native/libmsalruntime.so
+    # Backport NLnetLabs/domain#337 for the Cargo-locked domain 0.9.3.
+    nix-weather = prev.nix-weather.overrideAttrs (oldAttrs: {
+      postPatch = (oldAttrs.postPatch or "") + ''
+        ${prev.buildPackages.python3}/bin/python3 - "$cargoDepsCopy" <<'PY'
+        import hashlib
+        import json
+        import pathlib
+        import sys
+
+        root = pathlib.Path(sys.argv[1]) / "source-registry-0/domain-0.9.3"
+        relative = "src/rdata/svcb/value.rs"
+        source = root / relative
+        manifest = root / ".cargo-checksum.json"
+        original = source.read_bytes()
+        digest = hashlib.sha256(original).hexdigest()
+        assert digest == "ad4163d09650ceb181b8dbd8071d34c0649837f221fef0ce7defe5d943aa2b7b"
+        checksums = json.loads(manifest.read_text())
+        if relative in checksums["files"]:
+            assert digest == checksums["files"][relative]
+        old = b"len.compose(&mut self.target).map(Into::into)?;"
+        new = b"len.compose(&mut self.target)?;"
+        assert original.count(old) == 1
+        patched = original.replace(old, new)
+        source.write_bytes(patched)
+        checksums["files"][relative] = hashlib.sha256(patched).hexdigest()
+        manifest.write_text(json.dumps(checksums))
+        PY
       '';
-      autoPatchelfIgnoreMissingDeps = (oldAttrs.autoPatchelfIgnoreMissingDeps or [ ]) ++ [ "liblog.so" ];
-      meta = oldAttrs.meta // {
-        knownVulnerabilities = [ ];
-      };
+    });
+
+    # Keep Python metadata aligned with the packaged Waypaper version.
+    waypaper = prev.waypaper.overrideAttrs (oldAttrs: {
+      postPatch = (oldAttrs.postPatch or "") + ''
+        substituteInPlace waypaper/__main__.py \
+          --replace-fail '__version__ = "2.7"' '__version__ = "2.8"'
+      '';
     });
 
     # nixpkgs bundles H2 1.4; drop once nixpkgs catches up.

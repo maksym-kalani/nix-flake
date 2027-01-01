@@ -6,7 +6,7 @@ let
   cfg = {
     name = "omni-tools";
 
-    image = "docker.io/iib0011/omni-tools@sha256:1163e7de66830e3de6a1ec6ae89b7eba1d5a4e1bcbaf36d44752086b8aa930b1";
+    image = "docker.io/iib0011/omni-tools@sha256:4c97a9eb600e88707322616e50bb41965b577c422fb86d56fcae132f86c4cdbb";
 
     port = {
       internal = 80;
