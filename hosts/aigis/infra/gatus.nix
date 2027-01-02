@@ -159,6 +159,24 @@ in
             }
           ];
         }
+        {
+          name = "Unrolld";
+          url = "https://unrolld.app/";
+          interval = "1m";
+          conditions = [
+            "[STATUS] == 200"
+          ];
+          alerts = [
+            {
+              type = "ntfy";
+              enabled = true;
+              send-on-resolved = true;
+              description = "Unrolld health check";
+              failure-threshold = 3;
+              success-threshold = 1;
+            }
+          ];
+        }
       ];
     };
   };
