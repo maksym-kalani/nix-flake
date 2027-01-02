@@ -1,5 +1,7 @@
 {
   config,
+  lib,
+  pkgs,
   ...
 }:
 let
@@ -172,6 +174,12 @@ in
       hideEmptyCategories = true;
     };
   };
+
+  # The upstream service bypasses the package wrapper.
+  systemd.services.flame.script = lib.mkForce ''
+    export PASSWORD="$(cat "$CREDENTIALS_DIRECTORY/flame-password")"
+    exec ${lib.getExe pkgs.nodejs_24} --preserve-symlinks --preserve-symlinks-main server.js
+  '';
 
   systemd.services.flame.serviceConfig = {
     # flame's docker-secret dep crashes on an unreadable /run/secrets at startup, so mask it empty

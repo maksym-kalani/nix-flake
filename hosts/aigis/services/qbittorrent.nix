@@ -9,7 +9,7 @@ let
   cfg = {
     name = "qbittorrent";
 
-    image = "lscr.io/linuxserver/qbittorrent@sha256:28815c59056685ecaa8a5daa56c632912093f834268f29763bb51c48600167fc";
+    image = "lscr.io/linuxserver/qbittorrent@sha256:868760f6cfd3c2c5ecb759ddf95767f054cd2d04a4bae5bc5968274b171c6754";
 
     port = {
       internal = 8082;
